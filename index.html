@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SourceSerif4-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/vanessa-escritorio.jpg" as="image">
+<link rel="preload" href="assets/img/vanessa-escritorio-wide.jpg" as="image" media="(min-width:901px)">
+<link rel="preload" href="assets/img/vanessa-escritorio.jpg" as="image" media="(max-width:900px)">
 <style>
 /* OrgaHealth LP — v3 (dezembro/2026): formulário na primeira dobra, copy de dor, marca humanizada */
 :root{
@@ -79,18 +80,17 @@ button{font:inherit;color:inherit}
 .dock.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
 .dock .logo .lh{width:160px}
 
-/* ---------- hero: foto + título | formulário ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--paper)}
-.hero-photo{position:relative;min-height:max(720px,calc(100svh - 76px));display:flex;align-items:flex-end;overflow:hidden;background:var(--navy);isolation:isolate}
-.hero-photo > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:48% 12%}
-.hero-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,27,42,0) 38%,rgba(13,27,42,.78) 62%,rgba(13,27,42,.96) 100%)}
-.hero-copy{color:#fff;padding:40px clamp(22px,4vw,64px) clamp(38px,4.5vw,64px);max-width:780px}
+/* ---------- hero: foto em tela cheia | título + formulário ---------- */
+.hero{position:relative;background:var(--navy);overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;z-index:-2;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:0% 18%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,27,42,0) 40%,rgba(13,27,42,.72) 66%,rgba(13,27,42,.95) 100%),linear-gradient(90deg,rgba(13,27,42,0) 40%,rgba(13,27,42,.55) 62%,rgba(13,27,42,.88) 100%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,4vw,64px);min-height:max(720px,calc(100svh - 76px))}
+.hero-copy{align-self:end;color:#fff;padding:40px 0 clamp(38px,4.5vw,64px);max-width:720px}
 .hero-copy .eyebrow{color:var(--gold-50)}
-.hero-side .fcard{scroll-margin-top:96px}
-.hero h1{font-weight:600;font-size:clamp(38px,4.35vw,68px);line-height:1.02;letter-spacing:-.024em;margin-top:18px}
+.hero h1{font-weight:600;font-size:clamp(38px,4.2vw,64px);line-height:1.02;letter-spacing:-.024em;margin-top:18px}
 .hero h1 em{font-style:normal;color:var(--gold-50);display:block;margin-top:.12em}
-.hero-side{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,3.4vw,56px) clamp(22px,4vw,64px);min-width:0}
-.hero-side > *{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+.hero-side{display:flex;flex-direction:column;justify-content:center;padding:40px 0;min-width:0}
 
 .fcard{background:#fff;border-radius:26px;padding:clamp(22px,2.4vw,34px);box-shadow:0 0 0 1px var(--line),0 36px 70px -48px rgba(13,27,42,.6);scroll-margin-top:96px}
 .fcard .eyebrow{color:var(--marsala)}
@@ -120,19 +120,20 @@ button{font:inherit;color:inherit}
 
 /* ---------- faixa: bullets + números ---------- */
 .proofband{background:var(--navy);color:#fff}
-.proofband .wrap{padding-top:clamp(40px,4.5vw,60px);padding-bottom:clamp(40px,4.5vw,60px)}
+.proofband .wrap{padding-top:clamp(72px,8vw,124px);padding-bottom:clamp(72px,8vw,124px)}
 .bul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .bul li{display:flex;gap:14px;align-items:flex-start;font:500 15.5px/1.5 Manrope;color:rgba(255,255,255,.88)}
 .bul i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--gold-50);box-shadow:inset 0 0 0 1px var(--line-dark)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(34px,4vw,48px);border-top:1px solid var(--line-dark)}
 .stat{padding:26px 10px 0;text-align:center}
 .stat + .stat{border-left:1px solid var(--line-dark)}
-.stat b{display:block;font:600 clamp(36px,4.6vw,62px)/1 'Source Serif 4',Georgia,serif;color:var(--gold-50);letter-spacing:-.02em}
-.stat span{display:block;margin-top:10px;font:600 12px/1.4 Manrope;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.stat b{font-variant-numeric:tabular-nums;display:block;font:600 clamp(36px,4.6vw,62px)/1 'Source Serif 4',Georgia,serif;color:var(--gold-50);letter-spacing:-.02em}
+.stat > span{display:block;margin-top:10px;font:600 12px/1.4 Manrope;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.66)}
 
 /* ---------- dor ---------- */
-.s-dor{padding:var(--sec) 0;background:var(--paper)}
-.head2{display:grid;grid-template-columns:minmax(0,7.5fr) minmax(0,4.5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.s-dor{padding:var(--sec) 0;background:var(--white)}
+.head2{display:grid;grid-template-columns:minmax(0,7.5fr) minmax(0,4.5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.head2 .lead{padding-top:8px}
 .head2 .eyebrow{margin-bottom:20px}
 .pains{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,5vw,72px);margin-top:clamp(38px,5vw,64px)}
 .pains li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;padding:26px 0 28px;border-top:1px solid #d9d1c4}
@@ -148,30 +149,45 @@ button{font:inherit;color:inherit}
 .aut-text .eyebrow{margin-bottom:20px}
 .aut-text .lead{margin-top:22px}
 .aut-text .lead + .lead{margin-top:14px}
-.fan{position:relative;aspect-ratio:1/1.04;width:100%;max-width:580px;margin:0 auto}
-.pol{position:absolute;background:#fff;padding:10px 10px 38px;border-radius:6px;box-shadow:0 1px 2px rgba(13,27,42,.06),0 28px 50px -26px rgba(13,27,42,.5);transition:transform .5s var(--ease)}
-.pol .im{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
-.pol .im.ph{display:flex}
-.pol small{position:absolute;left:0;right:0;bottom:11px;text-align:center;font:600 11px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
-.pol.p1{width:47%;left:0;top:5%;transform:rotate(-7deg);z-index:1}
-.pol.p2{width:51%;left:27%;top:0;transform:rotate(1.5deg);z-index:2}
-.pol.p3{width:48%;right:0;top:39%;transform:rotate(6deg);z-index:3}
-@media (hover:hover) and (pointer:fine){.fan:hover .pol.p1{transform:rotate(-10deg) translateX(-10px)}.fan:hover .pol.p2{transform:rotate(0) translateY(-10px)}.fan:hover .pol.p3{transform:rotate(11deg) translateX(10px)}}
+.car{position:relative;width:100%;max-width:480px;margin:0 auto}
+.car-view{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--paper);touch-action:pan-y}
+.car-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s .8s}
+.car-slide.on{opacity:1;visibility:visible;transition-delay:0s}
+.car-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none}
+.car-slide .ph{position:absolute;inset:10px;border-radius:18px}
+.car-dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.car-dots button{width:34px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.car-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .35s var(--ease),background-color .25s ease}
+.car-dots button[aria-current="true"]::before{width:26px;background:var(--marsala)}
 
 /* espaço reservado para foto */
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:var(--gold-12);color:var(--marsala);border:1.5px dashed var(--gold);border-radius:4px}
 .ph b{font:800 12px Manrope;letter-spacing:.14em;text-transform:uppercase}
 .ph span{font:600 12.5px/1.4 Manrope;color:var(--text-2)}
 
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--line)}
-.pillar{padding:28px 24px 4px}
-.pillar:first-child{padding-left:0}
-.pillar + .pillar{border-left:1px solid var(--line)}
-.pillar h3{font:600 21px/1.2 'Source Serif 4',Georgia,serif;color:var(--ink)}
-.pillar p{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--text-2)}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(48px,6vw,84px)}
+.hv{position:relative;isolation:isolate;padding:30px 26px 32px;border-radius:20px;outline:0;transition:transform .35s var(--ease)}
+.hv::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--marsala);opacity:0;box-shadow:0 26px 50px -28px rgba(89,17,20,.7);transition:opacity .35s var(--ease)}
+.hv .pi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--marsala);box-shadow:inset 0 0 0 1.5px rgba(89,17,20,.28);margin-bottom:24px;transition:background-color .3s ease,box-shadow .3s ease}
+.hv h3{font:600 21px/1.22 'Source Serif 4',Georgia,serif;color:var(--ink);transition:color .3s ease}
+.hv p{margin-top:10px;font-size:15.5px;line-height:1.58;color:var(--text-2);transition:color .3s ease}
+.hv.on{transform:scale(1.03)}
+.hv.on::before{opacity:1}
+.hv.on .pi{background:var(--cream);box-shadow:none}
+.hv.on h3{color:#fff}
+.hv.on p{color:rgba(255,255,255,.82)}
+.hv:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .hv:hover{transform:scale(1.03)}
+  .hv:hover::before{opacity:1}
+  .hv:hover .pi{background:var(--cream);box-shadow:none}
+  .hv:hover h3{color:#fff}
+  .hv:hover p{color:rgba(255,255,255,.82)}
+}
+@media (prefers-reduced-motion:reduce){.hv,.hv.on,.hv:hover{transform:none}}
 
-.vid-wrap{margin-top:clamp(48px,6vw,84px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
-.vid-wrap h3{font:600 clamp(25px,2.5vw,36px)/1.12 'Source Serif 4',Georgia,serif;color:var(--ink);margin-top:18px}
+.vid-wrap{margin:clamp(64px,7vw,104px) auto 0;max-width:980px;text-align:center}
+.vid-wrap h3{font:600 clamp(27px,3vw,42px)/1.12 'Source Serif 4',Georgia,serif;color:var(--ink);margin-bottom:clamp(24px,3vw,38px)}
 .video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:var(--navy)}
 .video .poster{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
 .video::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(13,6,6,.28);pointer-events:none}
@@ -181,16 +197,9 @@ button{font:inherit;color:inherit}
 .play svg{margin-left:4px}
 
 /* ---------- serviços ---------- */
-.s-serv{padding:var(--sec) 0;background:var(--navy);color:#fff}
-.s-serv .h2{color:#fff;max-width:20ch}
-.s-serv .h2 em{color:var(--gold-50)}
-.s-serv .eyebrow{color:var(--gold-50);margin-bottom:20px}
-.servs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(38px,5vw,60px);background:var(--line-dark);border:1px solid var(--line-dark);border-radius:24px;overflow:hidden}
-.serv{background:var(--navy);padding:clamp(24px,2.6vw,36px);transition:background-color .35s var(--ease)}
-.serv svg{color:var(--gold-50)}
-.serv h3{font:600 22px/1.2 'Source Serif 4',Georgia,serif;margin-top:22px}
-.serv p{margin-top:10px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.72)}
-@media (hover:hover) and (pointer:fine){.serv:hover{background:var(--marsala)}}
+.s-serv{padding:var(--sec) 0;background:var(--white)}
+.s-serv .h2{max-width:20ch}
+.servs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(38px,5vw,60px)}
 
 /* ---------- para quem ---------- */
 .s-quem{padding:var(--sec) 0}
@@ -199,7 +208,7 @@ button{font:inherit;color:inherit}
 .center .h2{max-width:22ch;margin:0 auto}
 .fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(38px,5vw,60px)}
 .fase{display:flex;flex-direction:column;border-radius:24px;background:var(--paper);overflow:hidden}
-.fase .ph{aspect-ratio:4/3;border-radius:24px;margin:10px 10px 0}
+.fase .foto{display:block;width:calc(100% - 20px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:10px 10px 0}
 .fase .body{padding:24px 26px 30px}
 .fase h3{font:600 26px/1.15 'Source Serif 4',Georgia,serif;color:var(--ink)}
 .fase dt{margin-top:20px;font:800 11px Manrope;letter-spacing:.15em;text-transform:uppercase;color:var(--marsala)}
@@ -207,26 +216,39 @@ button{font:inherit;color:inherit}
 .fase dd.sol{color:var(--text)}
 
 /* ---------- prova social ---------- */
-.s-dep{padding:var(--sec) 0;background:var(--paper)}
-.dep-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:clamp(30px,4vw,48px);border-bottom:1px solid #d9d1c4}
-.dep-head .h2{max-width:16ch}
-.dep-head .eyebrow{margin-bottom:20px}
-.score{display:flex;align-items:center;gap:18px;text-decoration:none}
-.score b{font:600 clamp(72px,8vw,116px)/.9 'Source Serif 4',Georgia,serif;color:var(--ink);letter-spacing:-.03em}
-.score > span{display:grid;gap:7px;font:600 12.5px Manrope;color:var(--text-2)}
-.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.rev{display:flex;flex-direction:column;padding:32px 28px 6px}
-.rev:first-child{padding-left:0}
-.rev:last-child{padding-right:0}
-.rev + .rev{border-left:1px solid #d9d1c4}
-.rev .t{flex:1;margin:18px 0 24px;font:400 clamp(19px,1.65vw,23px)/1.42 'Source Serif 4',Georgia,serif;color:var(--ink)}
-.rev b{font:700 14.5px Manrope;color:var(--ink)}
-.rev a{margin-top:4px;font:600 12.5px Manrope;color:var(--marsala);text-underline-offset:3px;width:fit-content}
+.s-dep{padding:var(--sec) 0;background:var(--white)}
+.dep-grid{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(40px,6vw,88px);align-items:start}
+.dep-side .h2{font-size:clamp(32px,3.5vw,48px)}
+.g-badge{display:flex;width:fit-content;max-width:100%;align-items:center;gap:12px;margin-top:26px;padding:10px 16px 10px 10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 13.5px Manrope;color:var(--text-2);text-decoration:none}
+.g-badge b{color:var(--ink);font-weight:800}
+.g-badge .g{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cream)}
+.dep-nav{display:flex;gap:10px;margin-top:24px}
+.nav-btn{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line);transition:transform .16s var(--ease),background-color .2s ease,color .2s ease}
+.nav-btn:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.nav-btn:hover{background:var(--marsala);color:#fff}}
+.dep-side .dep-cta{margin-top:32px}
+.quote{position:relative;background:#fff;border-radius:28px;padding:clamp(28px,4vw,52px);min-height:320px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line),0 30px 60px -44px rgba(13,27,42,.45);touch-action:pan-y}
+.quote .qm{position:absolute;right:clamp(24px,3vw,44px);top:clamp(14px,2vw,24px);font:800 120px/1 Manrope;color:var(--gold-25);pointer-events:none}
+.quote .qt{position:relative;font:500 clamp(19px,1.8vw,25px)/1.4 Manrope;letter-spacing:-.02em;color:var(--ink);margin:22px 0 32px;flex:1}
+.quote .qt,.who{transition:opacity .22s var(--ease),filter .22s var(--ease),transform .22s var(--ease)}
+.quote.swap .qt,.quote.swap .who{opacity:0;filter:blur(4px);transform:translateY(6px)}
+.who{display:flex;align-items:center;gap:14px}
+.who > div{flex:1;min-width:0}
+.av{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--marsala);color:var(--gold-50);font:700 15px Manrope}
+.who b{display:block;font:700 16px/1.3 Manrope;color:var(--ink)}
+.who small{display:block;font-size:14px;color:var(--text-3)}
+.g-link{flex:none;display:inline-flex;align-items:center;gap:6px;font:700 12.5px Manrope;color:var(--marsala);text-decoration:none;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.tab{position:relative;text-align:left;cursor:pointer;border:0;background:transparent;padding:16px 4px 4px;border-top:1px solid var(--line);font:600 13.5px/1.35 Manrope;color:var(--text-3);transition:color .2s ease;min-width:0}
+.tab small{display:block;font:400 12.5px Lato;color:var(--text-3);margin-top:2px}
+.tab::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--marsala);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::before{transform:scaleX(1)}
 
 /* ---------- como funciona ---------- */
 .s-como{padding:var(--sec) 0}
 .como{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
-.como-photo{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:4/5.2;background:var(--paper)}
+.como-photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5.2;background:var(--paper)}
 .como-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .como .eyebrow{margin-bottom:20px}
 .steps{list-style:none;margin-top:clamp(30px,4vw,46px)}
@@ -237,7 +259,7 @@ button{font:inherit;color:inherit}
 .steps p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--text-2)}
 
 /* ---------- FAQ ---------- */
-.s-faq{padding:var(--sec) 0;background:var(--paper)}
+.s-faq{padding:var(--sec) 0;background:var(--white)}
 .faq{display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:clamp(32px,6vw,96px);align-items:start}
 .faq .eyebrow{margin-bottom:20px}
 .qa{border-top:1px solid #d9d1c4}
@@ -304,30 +326,27 @@ footer a{text-decoration:none;transition:color .2s ease}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1100px){
-  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
   .seal{display:none}
   .servs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pillar,.pillar:first-child{padding:26px 20px 20px 0}
-  .pillar + .pillar{border-left:0}
+  .tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 30%;scroll-snap-align:start}
 }
 @media (max-width:900px){
   body{font-size:16px}
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .hero-photo{min-height:clamp(470px,128vw,640px)}
-  .hero-photo > img{object-position:48% 8%}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(13,27,42,0) 36%,rgba(13,27,42,.82) 60%,rgba(13,27,42,.96) 100%)}
-  .hero-copy{padding-bottom:58px}
-  .hero-side{padding:0 16px 36px}
-  .hero-side .fcard{margin-top:-30px;position:relative;z-index:2}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding-left:16px;padding-right:16px}
+  .hero-bg{left:0;width:100%;height:clamp(470px,128vw,720px);object-position:48% 12%}
+  .hero::after{bottom:auto;height:clamp(470px,128vw,720px);background:linear-gradient(180deg,rgba(13,27,42,0) 34%,rgba(13,27,42,.8) 64%,var(--navy) 100%)}
+  .hero-copy{min-height:clamp(440px,120vw,680px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 4px 28px;max-width:none}
+  .hero-side{padding:0 0 40px}
   .bul{grid-template-columns:minmax(0,1fr)}
-  .head2,.aut-grid,.vid-wrap,.como,.faq,.s-fim{grid-template-columns:minmax(0,1fr)}
+  .head2,.aut-grid,.dep-grid,.como,.faq,.s-fim{grid-template-columns:minmax(0,1fr)}
+  .head2 .lead{padding-top:0}
   .head2{gap:18px}
   .pains{grid-template-columns:minmax(0,1fr)}
   .fases{grid-template-columns:minmax(0,1fr);max-width:520px;margin-left:auto;margin-right:auto}
-  .revs{grid-template-columns:minmax(0,1fr)}
-  .rev,.rev:first-child,.rev:last-child{padding:28px 0 24px}
-  .rev + .rev{border-left:0;border-top:1px solid #d9d1c4}
   .como-photo{max-width:420px;width:100%;margin:0 auto}
   .fim-text{padding:var(--sec) var(--gut)}
   .fim-photo{min-height:0;aspect-ratio:4/4.6}
@@ -340,18 +359,20 @@ footer a{text-decoration:none;transition:color .2s ease}
   .topbar .seal{display:inline-flex;font-size:11px;gap:6px}
   .topbar .seal .more{display:none}
   .hero h1{font-size:clamp(32px,9.2vw,42px);margin-top:14px}
-  .hero-copy{padding-left:20px;padding-right:20px}
   .hero-copy .eyebrow{font-size:10px;letter-spacing:.12em}
-  .fields{grid-template-columns:1fr}
-  .f.half{grid-column:span 2}
   .btn{width:100%;padding-left:22px;font-size:12px;letter-spacing:.06em}
   .btn-sm{width:auto;white-space:nowrap}
   .stat{padding:22px 4px 0}
-  .stat span{font-size:9.5px;letter-spacing:.04em}
+  .stat > span{font-size:9.5px;letter-spacing:.04em}
   .servs{grid-template-columns:minmax(0,1fr)}
   .pillars{grid-template-columns:minmax(0,1fr)}
-  .pillar,.pillar:first-child{padding:22px 0 16px}
-  .pillar + .pillar{border-top:1px solid var(--line)}
+  .hv{padding:26px 22px 28px}
+  .hv .pi{margin-bottom:18px}
+  .quote{min-height:0;border-radius:22px}
+  .quote .qm{font-size:90px}
+  .who{flex-wrap:wrap}
+  .tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px calc(var(--gut)*-1) 0;padding:0 var(--gut);gap:14px}
+  .tab{flex:0 0 58%}
   .pains li{grid-template-columns:38px minmax(0,1fr);padding:22px 0 24px}
   .steps li{grid-template-columns:42px minmax(0,1fr)}
   .steps .n{font-size:36px}
@@ -401,12 +422,11 @@ footer a{text-decoration:none;transition:color .2s ease}
 
 <!-- 01 HERO + FORMULÁRIO -->
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-photo">
-    <img src="assets/img/vanessa-escritorio.jpg" width="1200" height="1600" alt="Vanessa, da OrgaHealth, sorrindo em sua mesa no escritório em Várzea Grande" fetchpriority="high">
-    <div class="hero-copy">
-      <p class="eyebrow">Contabilidade 100% dedicada a médicos · MT</p>
-      <h1 id="h1">Você dobra plantão para ganhar mais. <em>Não para pagar mais imposto.</em></h1>
-    </div>
+  <picture><source media="(min-width:901px)" srcset="assets/img/vanessa-escritorio-wide.jpg"><img class="hero-bg" src="assets/img/vanessa-escritorio.jpg" width="1200" height="1600" alt="Vanessa, da OrgaHealth, sorrindo em sua mesa no escritório em Várzea Grande" fetchpriority="high"></picture>
+  <div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">Contabilidade 100% dedicada a médicos · MT</p>
+    <h1 id="h1">Você dobra plantão para ganhar mais. <em>Não para pagar mais imposto.</em></h1>
   </div>
   <div class="hero-side">
     <form class="fcard" id="diagnostico" action="#" method="post" novalidate aria-labelledby="t-form">
@@ -414,10 +434,8 @@ footer a{text-decoration:none;transition:color .2s ease}
       <h2 id="t-form">Quanto da sua renda está indo para impostos sem necessidade?</h2>
       <p class="sub">Preencha em 30 segundos. Um especialista em contabilidade médica fala com você pelo WhatsApp.</p>
       <div class="fields">
-        <div class="f half"><label for="nome">Nome <i>*</i></label><input id="nome" name="nome" autocomplete="given-name" placeholder="Nome" required maxlength="60"><span class="err">Informe seu nome.</span></div>
-        <div class="f half"><label for="sobrenome">Sobrenome</label><input id="sobrenome" name="sobrenome" autocomplete="family-name" placeholder="Sobrenome" maxlength="80"><span class="err"></span></div>
+        <div class="f"><label for="nome">Nome e sobrenome <i>*</i></label><input id="nome" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required maxlength="140"><span class="err">Informe seu nome.</span></div>
         <div class="f"><label for="whats">WhatsApp <i>*</i></label><div class="phone"><span>+55</span><input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(65) 90000-0000" required></div><span class="err">Informe um WhatsApp com DDD.</span></div>
-        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="E-mail" maxlength="120"><span class="err">Confira o e-mail digitado.</span></div>
         <div class="f"><label for="eusou">Eu sou <i>*</i></label>
           <select id="eusou" name="eu_sou" required>
             <option value="" selected disabled>Selecione</option>
@@ -429,7 +447,7 @@ footer a{text-decoration:none;transition:color .2s ease}
       <button class="btn" type="submit">Quero meu diagnóstico gratuito<span class="ic"><svg width="18" height="18"><use href="#arrow"/></svg></span></button>
       <p class="lgpd">Sem compromisso. Seus dados estão protegidos pela LGPD — <a href="#politica-de-privacidade" data-open="m-politica">política de privacidade</a>.</p>
     </form>
-
+  </div>
   </div>
 </section>
 
@@ -442,9 +460,9 @@ footer a{text-decoration:none;transition:color .2s ease}
       <li class="rv" style="--i:2"><i aria-hidden="true"><svg width="15" height="15"><use href="#check"/></svg></i>Troca de contador sem dor de cabeça: cuidamos de toda a transição com o escritório atual</li>
     </ul>
     <div class="stats rv">
-      <div class="stat"><b>5,0 ★</b><span>41 avaliações no Google</span></div>
-      <div class="stat"><b>100%</b><span>da carteira é da saúde</span></div>
-      <div class="stat"><b>24h</b><span>IA Organa + especialistas</span></div>
+      <div class="stat"><b><span data-count="5" data-dec="1">5,0</span> ★</b><span>41 avaliações no Google</span></div>
+      <div class="stat"><b><span data-count="100">100</span>%</b><span>da carteira é da saúde</span></div>
+      <div class="stat"><b><span data-count="24">24</span>h</b><span>IA Organa + especialistas</span></div>
       <!-- [Nº] médicos atendidos: incluir aqui quando o número chegar -->
     </div>
   </div>
@@ -454,7 +472,7 @@ footer a{text-decoration:none;transition:color .2s ease}
 <section class="s-dor" aria-labelledby="t-dor">
   <div class="wrap">
     <div class="head2">
-      <div class="rv"><p class="eyebrow">Você se reconhece?</p><h2 class="h2" id="t-dor">Você estudou mais de seis anos para cuidar de pacientes — <em>não para virar refém de imposto, nota fiscal e certidão.</em></h2></div>
+      <div class="rv"><h2 class="h2" id="t-dor">Você estudou mais de seis anos para cuidar de pacientes — <em>não para virar refém de imposto, nota fiscal e certidão.</em></h2></div>
       <p class="lead rv" style="--i:1">Se uma dessas situações faz parte da sua rotina, é bem provável que você esteja deixando dinheiro na mesa todo mês.</p>
     </div>
     <ol class="pains">
@@ -474,26 +492,29 @@ footer a{text-decoration:none;transition:color .2s ease}
   <div class="wrap">
     <div class="aut-grid">
       <div class="aut-text rv">
-        <p class="eyebrow">Por que a OrgaHealth</p>
+        
         <h2 class="h2" id="t-aut">Não somos uma contabilidade que também atende médicos. <em>Somos a contabilidade dos médicos.</em></h2>
         <p class="lead">Toda a nossa carteira é da área da saúde. Isso significa que plantão em vários hospitais, repasse, equiparação hospitalar, sociedade médica e planejamento patrimonial não são exceção para a gente — são a rotina de todos os dias.</p>
         <!-- incluir "Com [Nº] anos de mercado e" quando o número chegar -->
         <p class="lead">Com escritório próprio em Várzea Grande, atendemos médicos e clínicas de Cuiabá, Sinop e todo o Mato Grosso.</p>
       </div>
-      <div class="fan rv" style="--i:1">
-        <figure class="pol p1"><img class="im" src="assets/img/fachada-orgahealth.jpg" alt="Fachada da sede da OrgaHealth em Várzea Grande" loading="lazy"><small>Várzea Grande</small></figure>
-        <figure class="pol p3"><div class="im ph"><b>Foto 01</b><span>Equipe OrgaHealth reunida no escritório</span></div><small>Nossa equipe</small></figure>
-        <figure class="pol p2"><img class="im" src="assets/img/vanessa-recepcao.jpg" alt="Vanessa na recepção do escritório da OrgaHealth" loading="lazy" style="object-position:50% 30%"><small>OrgaHealth</small></figure>
+      <div class="car rv" style="--i:1" id="car" aria-roledescription="carrossel" aria-label="Fotos da OrgaHealth">
+        <div class="car-view">
+          <figure class="car-slide on"><img src="assets/img/vanessa-recepcao.jpg" alt="Vanessa na recepção do escritório da OrgaHealth" loading="lazy"></figure>
+          <figure class="car-slide"><img src="assets/img/fachada-orgahealth.jpg" alt="Fachada da sede da OrgaHealth em Várzea Grande" loading="lazy"></figure>
+          <figure class="car-slide"><div class="ph"><b>Foto 01</b><span>Equipe OrgaHealth reunida no escritório</span></div></figure>
+        </div>
+        <div class="car-dots"><button type="button" aria-label="Foto 1 de 3" aria-current="true"></button><button type="button" aria-label="Foto 2 de 3"></button><button type="button" aria-label="Foto 3 de 3"></button></div>
       </div>
     </div>
     <div class="pillars rv">
-      <div class="pillar"><h3>Carteira 100% saúde</h3><p>Especialistas que só pensam na realidade do médico.</p></div>
-      <div class="pillar"><h3>Planejamento que se antecipa</h3><p>Tributário e patrimonial, já olhando para a reforma.</p></div>
-      <div class="pillar"><h3>Atendimento 24h</h3><p>IA Organa responde na hora; um especialista valida.</p></div>
-      <div class="pillar"><h3>Consultor dedicado</h3><p>Uma pessoa que conhece o seu caso pelo nome.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.8 4 9.8A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2c0 6-8 10.700-8 10.700zM12 10v5M9.500 12.500h5"/></svg></span><h3>Carteira 100% saúde</h3><p>Especialistas que só pensam na realidade do médico.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></svg></span><h3>Planejamento que se antecipa</h3><p>Tributário e patrimonial, já olhando para a reforma.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></span><h3>Atendimento 24h</h3><p>IA Organa responde na hora; um especialista valida.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.8-3.700 3.600-6 7-6s6.200 2.300 7 6"/></svg></span><h3>Consultor dedicado</h3><p>Uma pessoa que conhece o seu caso pelo nome.</p></div>
     </div>
     <div class="vid-wrap rv">
-      <div><p class="eyebrow">Vídeo</p><h3>Conheça a OrgaHealth em 1 minuto</h3></div>
+      <h3>Conheça a OrgaHealth em 1 minuto</h3>
       <div class="video" id="video">
         <img class="poster" src="assets/video/poster.jpg" width="1280" height="720" alt="" loading="lazy">
         <button class="play" id="play" type="button" aria-label="Assistir ao vídeo: Conheça a OrgaHealth em 1 minuto"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
@@ -505,14 +526,14 @@ footer a{text-decoration:none;transition:color .2s ease}
 <!-- 04 SERVIÇOS -->
 <section class="s-serv" aria-labelledby="t-serv">
   <div class="wrap">
-    <div class="rv"><p class="eyebrow">O que fazemos por você</p><h2 class="h2" id="t-serv">Você cuida dos pacientes. <em>A gente cuida de tudo o que vem depois do plantão.</em></h2></div>
+    <div class="rv"><h2 class="h2" id="t-serv">Você cuida dos pacientes. <em>A gente cuida de tudo o que vem depois do plantão.</em></h2></div>
     <div class="servs rv">
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg><h3>Revisão tributária mensal</h3><p>Todo mês olhamos seus números. Se houver um regime mais barato para o seu momento, recomendamos a troca — antes de você perder dinheiro.</p></div>
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg><h3>Notas fiscais emitidas em até 24h</h3><p>Sem repasse travado por nota atrasada. Você pede, a gente emite.</p></div>
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12.5 16V7M17 16v-8"/></svg><h3>BPO financeiro</h3><p>Contas a pagar, a receber e fluxo de caixa organizados. Finalmente você sabe quanto entra, quanto sai e quanto sobra.</p></div>
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8.5 13.5l2.5 2.5 4.5-5"/></svg><h3>Check-up 360 todo mês</h3><p>Números, certidões e pendências fiscais revisados — como um exame de rotina, para nada vencer sem você saber.</p></div>
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.800-7 9-4-1.200-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg><h3>Planejamento patrimonial</h3><p>Proteção do que você construiu e preparo para as mudanças da reforma tributária.</p></div>
-      <div class="serv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.200A8 8 0 1 1 20 12zM12 8v4l2.500 1.500"/></svg><h3>Consultor dedicado + IA 24h</h3><p>Dúvida às 3h da manhã, entre um plantão e outro? A IA Organa responde na hora e um especialista confirma.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg></span><h3>Revisão tributária mensal</h3><p>Todo mês olhamos seus números. Se houver um regime mais barato para o seu momento, recomendamos a troca — antes de você perder dinheiro.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg></span><h3>Notas fiscais emitidas em até 24h</h3><p>Sem repasse travado por nota atrasada. Você pede, a gente emite.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12.5 16V7M17 16v-8"/></svg></span><h3>BPO financeiro</h3><p>Contas a pagar, a receber e fluxo de caixa organizados. Finalmente você sabe quanto entra, quanto sai e quanto sobra.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8.5 13.5l2.5 2.5 4.5-5"/></svg></span><h3>Check-up 360 todo mês</h3><p>Números, certidões e pendências fiscais revisados — como um exame de rotina, para nada vencer sem você saber.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.800-7 9-4-1.200-7-4.500-7-9V6zM9 12l2 2 4-4"/></svg></span><h3>Planejamento patrimonial</h3><p>Proteção do que você construiu e preparo para as mudanças da reforma tributária.</p></div>
+      <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.200A8 8 0 1 1 20 12zM12 8v4l2.500 1.500"/></svg></span><h3>Consultor dedicado + IA 24h</h3><p>Dúvida às 3h da manhã, entre um plantão e outro? A IA Organa responde na hora e um especialista confirma.</p></div>
     </div>
   </div>
 </section>
@@ -520,26 +541,41 @@ footer a{text-decoration:none;transition:color .2s ease}
 <!-- 05 PARA QUEM É -->
 <section class="s-quem" aria-labelledby="t-quem">
   <div class="wrap">
-    <div class="center rv"><p class="eyebrow">Para quem é</p><h2 class="h2" id="t-quem">Cada fase da carreira médica tem uma <em>dor diferente</em></h2></div>
+    <div class="center rv"><h2 class="h2" id="t-quem">Cada fase da carreira médica tem uma <em>dor diferente</em></h2></div>
     <div class="fases">
-      <article class="fase rv"><div class="ph"><b>Foto 02</b><span>Médico ou médica de plantão, em corredor de hospital</span></div><div class="body"><h3>Médico plantonista</h3><dl><dt>A dor</dt><dd>Vários hospitais, várias fontes de renda, imposto alto e nenhuma visão do todo.</dd><dt>O que fazemos</dt><dd class="sol">Estruturamos a PJ certa, emitimos suas notas e revisamos seus impostos todo mês.</dd></dl></div></article>
-      <article class="fase rv" style="--i:1"><div class="ph"><b>Foto 03</b><span>Médico ou médica jovem, de jaleco, começando a carreira</span></div><div class="body"><h3>Médico recém-formado</h3><dl><dt>A dor</dt><dd>O primeiro plantão chegou e veio junto a dúvida — abro CNPJ agora ou espero?</dd><dt>O que fazemos</dt><dd class="sol">Simulamos CPF x CNPJ com seus números e abrimos sua PJ do jeito certo desde o início.</dd></dl></div></article>
-      <article class="fase rv" style="--i:2"><div class="ph"><b>Foto 04</b><span>Médico ou médica no próprio consultório ou clínica</span></div><div class="body"><h3>Dono de clínica ou consultório</h3><dl><dt>A dor</dt><dd>Folha, fornecedores, sócios e impostos tomando o tempo que deveria ir para a gestão e os pacientes.</dd><dt>O que fazemos</dt><dd class="sol">BPO financeiro, planejamento tributário e patrimonial e um consultor dedicado.</dd></dl></div></article>
+      <article class="fase rv"><img class="foto" src="assets/img/medico-plantonista.jpg" width="880" height="660" alt="Médico de jaleco e óculos fazendo anotações em sua mesa" loading="lazy"><div class="body"><h3>Médico plantonista</h3><dl><dt>A dor</dt><dd>Vários hospitais, várias fontes de renda, imposto alto e nenhuma visão do todo.</dd><dt>O que fazemos</dt><dd class="sol">Estruturamos a PJ certa, emitimos suas notas e revisamos seus impostos todo mês.</dd></dl></div></article>
+      <article class="fase rv" style="--i:1"><img class="foto" src="assets/img/medico-recem-formado.jpg" width="880" height="660" alt="Médica jovem de jaleco segurando uma pasta no corredor de um hospital" loading="lazy"><div class="body"><h3>Médico recém-formado</h3><dl><dt>A dor</dt><dd>O primeiro plantão chegou e veio junto a dúvida — abro CNPJ agora ou espero?</dd><dt>O que fazemos</dt><dd class="sol">Simulamos CPF x CNPJ com seus números e abrimos sua PJ do jeito certo desde o início.</dd></dl></div></article>
+      <article class="fase rv" style="--i:2"><img class="foto" src="assets/img/medico-consultorio.jpg" width="880" height="660" alt="Médica sorrindo ao atender uma paciente em seu consultório" loading="lazy"><div class="body"><h3>Dono de clínica ou consultório</h3><dl><dt>A dor</dt><dd>Folha, fornecedores, sócios e impostos tomando o tempo que deveria ir para a gestão e os pacientes.</dd><dt>O que fazemos</dt><dd class="sol">BPO financeiro, planejamento tributário e patrimonial e um consultor dedicado.</dd></dl></div></article>
     </div>
   </div>
 </section>
 
 <!-- 06 PROVA SOCIAL (trechos reais do Google) -->
 <section class="s-dep" aria-labelledby="t-dep">
-  <div class="wrap">
-    <div class="dep-head rv">
-      <div><p class="eyebrow">Avaliações</p><h2 class="h2" id="t-dep">Nota máxima de quem vive a <em>rotina médica</em></h2></div>
-      <a class="score" href="https://www.google.com/maps/place/OrgaHealth+Contabilidade/@-15.624796,-56.0982515,17z/data=!4m8!3m7!1s0x939daf4623e6bca5:0x697af7324472d65f!8m2!3d-15.624796!4d-56.0982515!9m1!1b1!16s%2Fg%2F11rq4177zr" target="_blank" rel="noopener"><b>5,0</b><span><span class="stars" aria-label="5 estrelas"><svg width="17" height="17"><use href="#star"/></svg><svg width="17" height="17"><use href="#star"/></svg><svg width="17" height="17"><use href="#star"/></svg><svg width="17" height="17"><use href="#star"/></svg><svg width="17" height="17"><use href="#star"/></svg></span>41 avaliações no Google</span></a>
+  <div class="wrap dep-grid">
+    <div class="dep-side">
+      <h2 class="h2 rv" id="t-dep">Nota máxima de quem vive a <em>rotina médica</em></h2>
+      <a class="g-badge rv" href="https://www.google.com/maps/place/OrgaHealth+Contabilidade/@-15.624796,-56.0982515,17z/data=!4m8!3m7!1s0x939daf4623e6bca5:0x697af7324472d65f!8m2!3d-15.624796!4d-56.0982515!9m1!1b1!16s%2Fg%2F11rq4177zr" target="_blank" rel="noopener"><span class="g" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.3-2.8.7-4.1v-5.7H4.4A22 22 0 0 0 2 24c0 3.5.9 6.9 2.4 9.8z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 7 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg></span><span class="stars" aria-label="5 estrelas"><svg width="14" height="14"><use href="#star"/></svg><svg width="14" height="14"><use href="#star"/></svg><svg width="14" height="14"><use href="#star"/></svg><svg width="14" height="14"><use href="#star"/></svg><svg width="14" height="14"><use href="#star"/></svg></span><span><b>5,0</b> · 41 avaliações no Google</span></a>
+      <div class="dep-nav rv">
+        <button class="nav-btn" type="button" data-dir="-1" aria-label="Depoimento anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="nav-btn" type="button" data-dir="1" aria-label="Próximo depoimento"><svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="dep-cta rv"><a class="btn" href="#diagnostico">Quero ser atendido pela OrgaHealth<span class="ic"><svg width="18" height="18"><use href="#arrow"/></svg></span></a></div>
     </div>
-    <div class="revs">
-      <div class="rev rv"><span class="stars" aria-label="5 estrelas"><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg></span><div class="t">“Excelente atendimento, profissionais qualificados, estrutura diferenciada. Não à toa, é referência em serviços contábeis no estado.”</div><b>Frederico Dorea</b><a href="https://share.google/YNqLDz8ZBdBUmysH8" target="_blank" rel="noopener">Ver no Google</a></div>
-      <div class="rev rv" style="--i:1"><span class="stars" aria-label="5 estrelas"><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg></span><div class="t">“Equipe super profissional, atendimento impecável. Super recomendo, escritório com a melhor equipe!”</div><b>Keylly Martinez</b><a href="https://share.google/6RtWy1yHHRoHFKYCL" target="_blank" rel="noopener">Ver no Google</a></div>
-      <div class="rev rv" style="--i:2"><span class="stars" aria-label="5 estrelas"><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg><svg width="15" height="15"><use href="#star"/></svg></span><div class="t">“Oferecem um ótimo serviço, são especializados na área da saúde! Estratégia tributária deles é top.”</div><b>Camila Costa</b><a href="https://share.google/nRjPNIeQqZIKKP0vw" target="_blank" rel="noopener">Ver no Google</a></div>
+    <div class="dep-main rv" style="--i:2">
+      <div class="quote" id="quote" aria-live="polite">
+        <span class="qm" aria-hidden="true">“</span>
+        <span class="stars" aria-label="5 estrelas"><svg width="16" height="16"><use href="#star"/></svg><svg width="16" height="16"><use href="#star"/></svg><svg width="16" height="16"><use href="#star"/></svg><svg width="16" height="16"><use href="#star"/></svg><svg width="16" height="16"><use href="#star"/></svg></span>
+        <div class="qt" id="qText">“Há 11 anos fazendo a contabilidade da minha clínica! Atendimento humanizado pela equipe! Super atentos. Salvando a médica aqui das burocracias de ser empresária! A melhor em contabilidade médica!”</div>
+        <div class="who"><span class="av" id="qAv" aria-hidden="true">LM</span><div><b id="qName">Laryssa Moraes</b><small>Avaliação no Google</small></div><a class="g-link" id="qLink" href="https://share.google/wNfM0pucmK8Y7VYWW" target="_blank" rel="noopener">Ver no Google<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Depoimentos">
+        <button class="tab" role="tab" type="button" aria-selected="true">Laryssa Moraes<small>Google · 5 estrelas</small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">Frederico Dorea<small>Google · 5 estrelas</small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">Frederico Oswaldo<small>Google · 5 estrelas</small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">Keylly Martinez<small>Google · 5 estrelas</small></button>
+        <button class="tab" role="tab" type="button" aria-selected="false">Camila Costa<small>Google · 5 estrelas</small></button>
+      </div>
     </div>
   </div>
 </section>
@@ -549,7 +585,7 @@ footer a{text-decoration:none;transition:color .2s ease}
   <div class="wrap como">
     <figure class="como-photo rv"><img src="assets/img/vanessa-retrato.jpg" width="900" height="1200" alt="Vanessa, da OrgaHealth, sorrindo com as mãos unidas" loading="lazy"></figure>
     <div>
-      <div class="rv"><p class="eyebrow">Como funciona</p><h2 class="h2" id="t-como">Do formulário à economia <em>em 3 passos</em></h2></div>
+      <div class="rv"><h2 class="h2" id="t-como">Do formulário à economia <em>em 3 passos</em></h2></div>
       <ol class="steps">
         <li class="rv"><span class="n">1</span><div><h3>Você preenche o formulário</h3><p>Leva 30 segundos. Um especialista chama você no WhatsApp no horário que for melhor — inclusive entre plantões.</p></div></li>
         <li class="rv" style="--i:1"><span class="n">2</span><div><h3>Fazemos o diagnóstico gratuito</h3><p>Analisamos sua renda, simulamos CPF x CNPJ e os regimes possíveis e mostramos, em números, quanto você pode economizar.</p></div></li>
@@ -562,7 +598,7 @@ footer a{text-decoration:none;transition:color .2s ease}
 <!-- 08 FAQ -->
 <section class="s-faq" aria-labelledby="t-faq">
   <div class="wrap faq">
-    <div class="rv"><p class="eyebrow">Perguntas frequentes</p><h2 class="h2" id="t-faq">Dúvidas de <em>quem atende</em></h2></div>
+    <div class="rv"><h2 class="h2" id="t-faq">Dúvidas de <em>quem atende</em></h2></div>
     <div class="rv" style="--i:1">
       <div class="qa"><button class="q" type="button" aria-expanded="true" aria-controls="a1">Vale mais a pena atender como CPF ou CNPJ?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#plus"/></svg></span></button><div class="a open" id="a1"><div><p>Depende da sua renda e de como você recebe. No diagnóstico, simulamos os dois cenários com os seus números reais.</p></div></div></div>
       <div class="qa"><button class="q" type="button" aria-expanded="false" aria-controls="a2">Posso trocar de contador no meio do ano?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#plus"/></svg></span></button><div class="a" id="a2"><div><p>Pode, a qualquer momento. Cuidamos da transição com o escritório atual para você não ter dor de cabeça.</p></div></div></div>
@@ -755,6 +791,73 @@ footer a{text-decoration:none;transition:color .2s ease}
       document.getElementById(q.getAttribute('aria-controls')).classList.toggle('open',!open);
     });
   });
+
+  /* números: contam do zero quando aparecem */
+  var nums=[].slice.call(document.querySelectorAll('[data-count]')),band=document.querySelector('.stats');
+  function fmt(e,v){var k=+e.getAttribute('data-dec')||0;e.textContent=v.toFixed(k).replace('.',',');}
+  if(nums.length&&!reduce&&'IntersectionObserver' in window){
+    nums.forEach(function(e){fmt(e,0)});
+    var cio=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return;cio.disconnect();
+      var t0=null;
+      (function loop(){requestAnimationFrame(function(t){
+        if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1800),k=1-Math.pow(1-p,3);
+        nums.forEach(function(e){fmt(e,e.getAttribute('data-count')*k)});
+        if(p<1)loop();
+      });})();
+    },{threshold:.35});
+    cio.observe(band);
+  }
+
+  /* cards: hover no desktop; toque e teclado ativam o fundo marsala */
+  var cards=[].slice.call(document.querySelectorAll('.hv')),touch=matchMedia('(hover: none)').matches;
+  function act(c){cards.forEach(function(x){if(x.parentNode===c.parentNode)x.classList.toggle('on',x===c)});}
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){if(touch)act(c)});
+    c.addEventListener('focus',function(){act(c)});
+    c.addEventListener('blur',function(){if(!touch)c.classList.remove('on')});
+  });
+
+  /* carrossel: passa sozinho */
+  var car=document.getElementById('car'),slides=[].slice.call(car.querySelectorAll('.car-slide')),dots=[].slice.call(car.querySelectorAll('.car-dots button')),ci=0,timer=null;
+  function slide(i){ci=(i+slides.length)%slides.length;slides.forEach(function(x,j){x.classList.toggle('on',j===ci)});dots.forEach(function(x,j){x.setAttribute('aria-current',j===ci)});}
+  function play(){clearInterval(timer);if(!reduce)timer=setInterval(function(){if(!document.hidden)slide(ci+1)},4000);}
+  dots.forEach(function(x,j){x.addEventListener('click',function(){slide(j);play();});});
+  var cx=null,view=car.querySelector('.car-view');
+  view.addEventListener('pointerdown',function(e){cx=e.clientX;});
+  view.addEventListener('pointerup',function(e){if(cx!==null&&Math.abs(e.clientX-cx)>40){slide(ci+(e.clientX<cx?1:-1));play();}cx=null;});
+  view.addEventListener('pointercancel',function(){cx=null;});
+  play();
+
+  /* avaliações */
+  var data=[
+    {q:'“Há 11 anos fazendo a contabilidade da minha clínica! Atendimento humanizado pela equipe! Super atentos. Salvando a médica aqui das burocracias de ser empresária! A melhor em contabilidade médica!”',n:'Laryssa Moraes',u:'https://share.google/wNfM0pucmK8Y7VYWW'},
+    {q:'“Excelente atendimento, profissionais qualificados, estrutura diferenciada. Não à toa, é referência em serviços contábeis no estado.”',n:'Frederico Dorea',u:'https://share.google/YNqLDz8ZBdBUmysH8'},
+    {q:'“A melhor empresa de contabilidade do estado. Profissionais capacitados, dedicados e atentos às necessidades de seus clientes.”',n:'Frederico Oswaldo',u:'https://share.google/iNQ1pvhYlky1pBOcX'},
+    {q:'“Equipe super profissional, atendimento impecável. Super recomendo, escritório com a melhor equipe! 👏🏻👏🏻”',n:'Keylly Martinez',u:'https://share.google/6RtWy1yHHRoHFKYCL'},
+    {q:'“Oferecem um ótimo serviço, são especializados na área da saúde! Estratégia tributária deles é top.”',n:'Camila Costa',u:'https://share.google/nRjPNIeQqZIKKP0vw'}
+  ];
+  var cur=0,quote=document.getElementById('quote'),tabs=[].slice.call(document.querySelectorAll('.tab')),busy=null;
+  function initials(n){var w=n.trim().split(/\s+/);return (w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();}
+  function show(i,focus){
+    i=(i+data.length)%data.length;if(i===cur&&!focus)return;cur=i;
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;});
+    if(focus)tabs[i].focus({preventScroll:true});
+    quote.classList.add('swap');clearTimeout(busy);
+    busy=setTimeout(function(){
+      var x=data[i];document.getElementById('qText').textContent=x.q;document.getElementById('qName').textContent=x.n;
+      document.getElementById('qLink').href=x.u;document.getElementById('qAv').textContent=initials(x.n);
+      quote.classList.remove('swap');
+      var tb=tabs[i],tl=tb.parentNode;if(tl.scrollWidth>tl.clientWidth)tl.scrollTo({left:tb.offsetLeft-tl.offsetLeft-16,behavior:reduce?'auto':'smooth'});
+    },reduce?0:200);
+  }
+  tabs.forEach(function(t,j){t.tabIndex=j===0?0:-1;t.addEventListener('click',function(){show(j)});});
+  document.querySelector('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show(cur+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1,true)}});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){show(cur+(+b.getAttribute('data-dir')))})});
+  var sx=null;
+  quote.addEventListener('pointerdown',function(e){sx=e.clientX;});
+  quote.addEventListener('pointerup',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>48)show(cur+(e.clientX<sx?1:-1));sx=null;});
+  quote.addEventListener('pointercancel',function(){sx=null});
 
   var vbox=document.getElementById('video');
   document.getElementById('play').addEventListener('click',function(){

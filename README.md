@@ -39,7 +39,7 @@ A página foi desenhada a partir do briefing do cliente, com a copy aprovada, e 
 
 ## Estrutura da página (versão 3)
 
-1. **Hero + formulário** — título de dor sobre foto real da OrgaHealth e formulário na primeira dobra (obrigatórios: Nome, WhatsApp e Eu sou)
+1. **Hero + formulário** — título de dor sobre foto real da OrgaHealth e formulário na primeira dobra (Nome e sobrenome, WhatsApp e Eu sou)
 2. **Provas** — 3 argumentos e números de autoridade
 3. **Você se reconhece?** — 6 dores da rotina médica
 4. **Por que a OrgaHealth** — fotos, 4 pilares e vídeo institucional
@@ -119,7 +119,7 @@ Depois acesse `http://localhost:5173`. O mapa do Google só carrega quando a pá
 - [ ] Número de médicos atendidos (hero)
 - [ ] Número de anos de mercado (seção "Por que a OrgaHealth")
 - [ ] Foto 01: equipe OrgaHealth
-- [ ] Fotos 02, 03 e 04: médico plantonista, recém-formado e dono de clínica
+- [ ] Nova foto horizontal da Vanessa para o hero
 - [ ] Especialidade e cidade de quem avaliou (opcional)
 - [ ] Gerar os blocos do GreatPages para a versão 3, depois de aprovada
 

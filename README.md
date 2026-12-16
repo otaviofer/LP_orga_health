@@ -37,18 +37,20 @@ A página foi desenhada a partir do briefing do cliente, com a copy aprovada, e 
 | **Público** | Médicos plantonistas, recém-formados e donos de clínicas/consultórios |
 | **Plataforma de publicação** | GreatPages |
 
-## Estrutura da página
+## Estrutura da página (versão 3)
 
-1. **Hero** — título, subtítulo, CTA principal e vídeo institucional dos sócios
-2. **Contabilidade 100% focada** — foto da equipe médica com entrada animada e degradê
-3. **Diferenciais** — 4 pilares com destaque marsala no hover (toque no mobile) e botão "Contratar" que leva ao formulário
-4. **Depoimentos** — citação em destaque com seletor, setas, teclado e swipe
-5. **Dúvidas frequentes** — objeções em formato de conversa (pergunta → resposta)
-6. **Formulário** — Nome, Sobrenome, WhatsApp, E-mail e "Eu sou", com validação inline
-7. **Presença física** — foto da sede e mapa do Google clicável
-8. **Rodapé** — contatos, redes, links legais e crédito da V4 Borges & Co
+1. **Hero + formulário** — título de dor sobre foto real da OrgaHealth e formulário na primeira dobra (obrigatórios: Nome, WhatsApp e Eu sou)
+2. **Provas** — 3 argumentos e números de autoridade
+3. **Você se reconhece?** — 6 dores da rotina médica
+4. **Por que a OrgaHealth** — fotos, 4 pilares e vídeo institucional
+5. **Serviços** — 6 serviços
+6. **Para quem é** — plantonista, recém-formado e dono de clínica
+7. **Avaliações** — trechos reais do Google, nota 5,0
+8. **Como funciona** — 3 passos
+9. **Dúvidas frequentes** — 6 perguntas
+10. **CTA final** e **rodapé**
 
-Elementos fixos: header flutuante que aparece após o hero e botão **voltar ao topo**. Todos os CTAs levam ao formulário, que é a conversão da página; o WhatsApp aparece só no rodapé.
+Elementos fixos: header flutuante após o formulário e botão **voltar ao topo**. Todos os CTAs levam ao formulário, que é a conversão da página; o WhatsApp aparece só no rodapé.
 
 ## Identidade visual
 
@@ -86,7 +88,7 @@ Elementos fixos: header flutuante que aparece após o hero e botão **voltar ao 
 
 ```
 LP_orga_health/
-├── index.html                 # Landing page (versão 2, atual)
+├── index.html                 # Landing page (versão 3, atual)
 ├── assets/
 │   └── img/
 │       ├── equipe-medica.png  # Foto da equipe (PNG recortado)
@@ -98,7 +100,8 @@ LP_orga_health/
 │   ├── preview-desktop.png
 │   └── preview-mobile.png
 └── versions/
-    └── v1.html                # Primeira versão (referência)
+    ├── v1.html                # Primeira versão (referência)
+    └── v2.html                # Versão de novembro/2026 (referência)
 ```
 
 ## Como rodar localmente
@@ -113,12 +116,12 @@ Depois acesse `http://localhost:5173`. O mapa do Google só carrega quando a pá
 
 ## Pendências antes de publicar
 
-- [ ] Vídeo institucional dos sócios (hero)
-- [ ] Foto da fachada/ambiente da sede em Várzea Grande
-- [ ] Depoimentos reais (nomes, especialidades e textos marcados com `[confirmar]`)
-- [ ] Endereço completo no rodapé
-- [ ] Integração do formulário com o GreatPages e página de obrigado
-- [ ] Links de Política de privacidade e Termos de uso
+- [ ] Número de médicos atendidos (hero)
+- [ ] Número de anos de mercado (seção "Por que a OrgaHealth")
+- [ ] Foto 01: equipe OrgaHealth
+- [ ] Fotos 02, 03 e 04: médico plantonista, recém-formado e dono de clínica
+- [ ] Especialidade e cidade de quem avaliou (opcional)
+- [ ] Gerar os blocos do GreatPages para a versão 3, depois de aprovada
 
 ---
 

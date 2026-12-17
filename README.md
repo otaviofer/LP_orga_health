@@ -39,16 +39,13 @@ A página foi desenhada a partir do briefing do cliente, com a copy aprovada, e 
 
 ## Estrutura da página (versão 3)
 
-1. **Hero + formulário** — título de dor sobre foto real da OrgaHealth e formulário na primeira dobra (Nome e sobrenome, WhatsApp e Eu sou)
-2. **Provas** — 3 argumentos e números de autoridade
-3. **Você se reconhece?** — 6 dores da rotina médica
-4. **Por que a OrgaHealth** — fotos, 4 pilares e vídeo institucional
-5. **Serviços** — 6 serviços
-6. **Para quem é** — plantonista, recém-formado e dono de clínica
-7. **Avaliações** — trechos reais do Google, nota 5,0
-8. **Como funciona** — 3 passos
-9. **Dúvidas frequentes** — 6 perguntas
-10. **CTA final** e **rodapé**
+1. **Hero + formulário** — título de dor sobre foto real da OrgaHealth, em tela cheia, e formulário na primeira dobra (Nome e sobrenome, WhatsApp e Eu sou)
+2. **Provas** — texto de apoio, 3 argumentos e números de autoridade com contador
+3. **Por que a OrgaHealth** — título, subtítulo, 4 pilares e vídeo institucional
+4. **Serviços e personas** — 6 serviços e 3 cards (plantonista, recém-formado e dono de clínica) que abrem um pop-up
+5. **Avaliações** — trechos reais do Google, nota 5,0
+6. **Dúvidas frequentes** — 6 perguntas
+7. **Rodapé** — contato, Instagram, endereço com link para o Maps e links legais
 
 Elementos fixos: header flutuante após o formulário e botão **voltar ao topo**. Todos os CTAs levam ao formulário, que é a conversão da página; o WhatsApp aparece só no rodapé.
 
@@ -116,11 +113,9 @@ Depois acesse `http://localhost:5173`. O mapa do Google só carrega quando a pá
 
 ## Pendências antes de publicar
 
-- [ ] Número de médicos atendidos (hero)
-- [ ] Número de anos de mercado (seção "Por que a OrgaHealth")
-- [ ] Foto 01: equipe OrgaHealth
+- [ ] Número de médicos atendidos (faixa de números)
+- [ ] Número de anos de mercado (seção "Por que a OrgaHealth", opcional)
 - [ ] Nova foto horizontal da Vanessa para o hero
-- [ ] Especialidade e cidade de quem avaliou (opcional)
 - [ ] Gerar os blocos do GreatPages para a versão 3, depois de aprovada
 
 ---

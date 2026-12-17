@@ -169,7 +169,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- serviços ---------- */
 .s-serv{padding:var(--sec) 0;background:var(--white)}
-.s-serv .h2{max-width:20ch}
+.s-serv .h2{max-width:none;font-size:clamp(26px,3.3vw,46px)}
 .servs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(38px,5vw,60px)}
 
 /* ---------- personas (cards + pop-up) ---------- */
@@ -454,7 +454,7 @@ footer a{text-decoration:none;transition:color .2s ease}
 <!-- 04 SERVIÇOS + PERSONAS -->
 <section class="s-serv" aria-labelledby="t-serv">
   <div class="wrap">
-    <div class="rv"><h2 class="h2" id="t-serv">Você cuida dos pacientes. <em>A gente cuida de tudo o que vem depois do plantão.</em></h2></div>
+    <div class="rv"><h2 class="h2" id="t-serv">Você cuida dos pacientes.<br><em>A gente cuida de tudo o que vem depois do plantão.</em></h2></div>
     <div class="servs rv">
       <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg></span><h3>Revisão tributária mensal</h3><p>Todo mês olhamos seus números. Se houver um regime mais barato para o seu momento, recomendamos a troca — antes de você perder dinheiro.</p></div>
       <div class="hv" tabindex="0"><span class="pi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg></span><h3>Notas fiscais emitidas em até 24h</h3><p>Sem repasse travado por nota atrasada. Você pede, a gente emite.</p></div>
